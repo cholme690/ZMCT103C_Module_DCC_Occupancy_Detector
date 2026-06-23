@@ -40,6 +40,15 @@ Features include non-volatile EEPROM storage, an interactive real-time Tkinter d
 
 ---
 
+## 2.5 Hardware Modifications
+
+* The ZMCT103C Modules include a band pass filter which makes them useless for block occupancy detection unless they are modified. 
+* C5 is included in the feedback circuit for IC1B and creates a low pass filter. DCC frequencies are attenuated by around 16dB which is not good for out purposes.
+* C5 needs to be removed before detection becomes possible. Simply take a pair of side cutters and carefully chop it in half or, if ytou have the equipment, remove it properly.
+* A 100pF capacitor may be put in its place if ringing occurs.
+
+---
+
 ## 3. Calibration & Tuning Guide
 
 The real-time plotter is designed to act as a **real-time diagnostic oscilloscope** for tuning the physical trim pots on the CT modules.
