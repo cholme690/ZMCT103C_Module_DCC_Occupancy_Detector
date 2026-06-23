@@ -1,0 +1,27 @@
+# PlatformIO local build files
+.pio/
+.vscode/
+
+# Python caching
+__pycache__/
+*.pyc
+
+# Local diagnostic CSV logs
+occupancy_log_*.csv
+occupancy_log_loco.csv
+occupancy_log_pwroff_all.csv
+occupancy_log_3k3.csv
+occupancy_log_4k7.csv
+occupancy_log_6k8.csv
+occupancy_log_10k.csv
+
+# Discussion and local context logs
+CT Occupancy Detection Discussion*
+*_files/
+check_triggers.py
+analyze_logs.py
+check_roles.py
+extracted_discussion.md
+get_context.py
+inspect_html.py
+parse_chat.py
