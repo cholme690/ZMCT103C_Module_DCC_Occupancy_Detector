@@ -61,7 +61,8 @@ The schematic diagram for this alternative sensor is located in the repository a
 * **Anti-Parallel Diodes:** Two standard signal diodes (e.g., 1N4148) are mounted anti-parallel across the secondary terminals of the current transformer. This clamps the maximum voltage swing to $\approx \pm 0.7\text{ V}$, protecting the Arduino ADC pins and acting as a non-linear threshold switch.
 * **DC Biasing (2.5V Offset):** One terminal of the secondary is biased to 2.5V using a voltage divider consisting of two $10\text{ k}\Omega$ resistors connected between **5V** and **GND**. This offsets the AC waveform so it sits centered at 2.5V, allowing the 0–5V Arduino ADC to read both halves of the DCC current cycle.
 * **Direct Input:** The other secondary terminal is connected directly to the analog input channel (e.g. `A2` for Channel 2).
-* **Optional Damping:** A parallel burden/damping resistor (e.g., $2.2\text{ k}\Omega$) can be added to suppress high-frequency noise, though the anti-parallel diodes remain the dominant voltage-determining element.
+* **Damping Background Noise:** Adding a small capacitor accross the output of the CT may help when background noise or track capacitance is really high. Values in the order of 12 to 100 pF may be considered.
+
 
 ### Characteristics & Comparison:
 * **Exceptional Signal-to-Noise Ratio (SNR):** Because there is no active amplifier to boost high-frequency background noise, the idle noise floor is extremely quiet (typical `Current Area` of $\approx 400$). Under load, the signal quickly sweeps the full $\pm 0.7\text{ V}$ clamped diode limit, resulting in a large signal area of $\approx 1850$ ($4.6\times$ signal-to-noise ratio).
@@ -74,7 +75,7 @@ The schematic diagram for this alternative sensor is located in the repository a
 
 The real-time plotter is designed to act as a **real-time diagnostic oscilloscope** for tuning the physical trim pots on the CT modules.
 
-### Tuning Procedure:
+### Tuning Procedure:Only for Amplified Modules
 1. **Initial Hardware Setup:**
    * Thread **4 turns** of the DCC track feeder wire through the CT module hole. Looping the wire 4 times increases the signal amplitude, making sensitivity adjustments much easier.
    * Turn the trim pot ($R_{12}$) on the CT module up for high gain (all the way counter clockwise).
