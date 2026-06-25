@@ -43,11 +43,32 @@ Features include non-volatile EEPROM storage, an interactive real-time Tkinter d
 ## 2.5 Hardware Modifications
 
 * The ZMCT103C Modules include a band pass filter which makes them useless for block occupancy detection unless they are modified. 
-* C5 is included in the feedback circuit for IC1B and creates a low pass filter. DCC frequencies are attenuated by around 16dB which is not good for out purposes.
-* C5 needs to be removed before detection becomes possible. Simply take a pair of side cutters and carefully chop it in half or, if ytou have the equipment, remove it properly.
+* C5 is included in the feedback circuit for IC1B and creates a low pass filter. DCC frequencies are attenuated by around 16dB which is not good for our purposes.
+* C5 needs to be removed before detection becomes possible. Simply take a pair of side cutters and carefully chop it in half or, if you have the equipment, remove it properly.
 * A 100pF capacitor may be put in its place if ringing occurs.
 
 ---
+
+## 2.6 Alternative Passive Diode-Clipped Sensor
+
+For a simpler, more cost-effective build (especially if you have raw ZMCT103C current transformers without driver boards), you can construct a passive, diode-clipped sensor circuit.
+
+### Circuit Schematic
+The schematic diagram for this alternative sensor is located in the repository at [Docs/Alternate-possily better sensor.png](file:///z:/Documents/Arduino/CT_Occupancy/Docs/Alternate-possily%20better%20sensor.png).
+
+### Design Principles:
+* **No Active Amplification:** Bypasses the LM358 op-amp entirely, relying on the raw secondary output of the ZMCT103C transformer.
+* **Anti-Parallel Diodes:** Two standard signal diodes (e.g., 1N4148) are mounted anti-parallel across the secondary terminals of the current transformer. This clamps the maximum voltage swing to $\approx \pm 0.7\text{ V}$, protecting the Arduino ADC pins and acting as a non-linear threshold switch.
+* **DC Biasing (2.5V Offset):** One terminal of the secondary is biased to 2.5V using a voltage divider consisting of two $10\text{ k}\Omega$ resistors connected between **5V** and **GND**. This offsets the AC waveform so it sits centered at 2.5V, allowing the 0–5V Arduino ADC to read both halves of the DCC current cycle.
+* **Direct Input:** The other secondary terminal is connected directly to the analog input channel (e.g. `A2` for Channel 2).
+* **Optional Damping:** A parallel burden/damping resistor (e.g., $2.2\text{ k}\Omega$) can be added to suppress high-frequency noise, though the anti-parallel diodes remain the dominant voltage-determining element.
+
+### Characteristics & Comparison:
+* **Exceptional Signal-to-Noise Ratio (SNR):** Because there is no active amplifier to boost high-frequency background noise, the idle noise floor is extremely quiet (typical `Current Area` of $\approx 400$). Under load, the signal quickly sweeps the full $\pm 0.7\text{ V}$ clamped diode limit, resulting in a large signal area of $\approx 1850$ ($4.6\times$ signal-to-noise ratio).
+* **Sharp Threshold Switching:** It behaves as a highly sensitive switch, responding reliably to tiny currents (such as $10\text{ k}\Omega$ wheelsets) while preventing ADC saturation during high current draws.
+
+---
+
 
 ## 3. Calibration & Tuning Guide
 
